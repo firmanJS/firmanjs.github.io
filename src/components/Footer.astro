@@ -24,7 +24,8 @@ const localBusiness = {
 };
 ---
 
-<footer class="bg-gray-900 text-gray-300">
+<footer class="relative bg-gray-900 text-gray-300">
+  <div class="h-1 bg-gradient-to-r from-primary via-purple-500 to-accent" aria-hidden="true"></div>
   <div class="max-w-6xl mx-auto px-4 py-12">
     <div class="grid md:grid-cols-4 gap-8">
       <div class="md:col-span-2">
@@ -62,5 +63,5 @@ const localBusiness = {
       <p class="text-gray-400">Jasa Pembuatan Website Sukabumi & Indonesia</p>
     </div>
   </div>
-  <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
+  <script type="application/ld+json" set:html={JSON.stringify(localBusiness).replace(/</g, '\\u003c')} />
 </footer>

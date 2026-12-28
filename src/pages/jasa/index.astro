@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
 
 const title = "Jasa Pembuatan Website Profesional Sukabumi & Indonesia | Firman Abdul Hakim";
@@ -47,9 +48,24 @@ const services = [
   },
 ];
 
+const iconStyles = [
+  "from-blue-500 to-cyan-500",
+  "from-emerald-500 to-teal-500",
+  "from-violet-500 to-purple-500",
+  "from-amber-500 to-orange-500",
+  "from-rose-500 to-pink-500",
+];
+
+const steps = [
+  { title: "Konsultasi Gratis", desc: "Ceritakan kebutuhan bisnis Anda via WhatsApp atau email. Tanpa biaya, tanpa kewajiban." },
+  { title: "Proposal & Estimasi", desc: "Saya kirimkan rancangan solusi, fitur, timeline, dan estimasi biaya yang jelas." },
+  { title: "Pengembangan", desc: "Progress bisa dipantau lewat link preview, dengan komunikasi rutin dan revisi terarah." },
+  { title: "Launch & Support", desc: "Website online, teroptimasi SEO, plus pendampingan dan maintenance setelahnya." },
+];
+
 const faqItems = [
   { q: "Berapa lama waktu pembuatan website?", a: "Tergantung jenis website. Company profile selesai dalam 7-14 hari kerja. Toko online 14-30 hari. Web app custom menyesuaikan kompleksitas." },
-  { q: "Apiki website saya akan SEO friendly?", a: "Ya, setiap website yang saya buat sudah dioptimasi SEO dari awal: struktur HTML semantic, meta tags, schema markup, kecepatan loading, mobile friendly, dan sitemap." },
+  { q: "Apakah website saya akan SEO friendly?", a: "Ya, setiap website yang saya buat sudah dioptimasi SEO dari awal: struktur HTML semantic, meta tags, schema markup, kecepatan loading, mobile friendly, dan sitemap." },
   { q: "Apakah saya bisa update konten sendiri?", a: "Tentu. Website dilengkapi admin panel yang mudah digunakan. Anda bisa update konten, upload gambar, tambah halaman, dan kelola blog tanpa perlu skill coding." },
   { q: "Apakah domain & hosting sudah termasuk?", a: "Harga pembuatan website adalah biaya pengembangan. Domain dan hosting terpisah. Saya bantu rekomendasikan dan atur yang sesuai dengan kebutuhan Anda." },
   { q: "Apakah melayani luar Sukabumi?", a: "Ya, saya melayani seluruh Indonesia. Proses kerja 100% online — diskusi via WhatsApp/Zoom, progress via link preview." },
@@ -91,28 +107,55 @@ const breadcrumbSchema = {
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical} jsonLd={[serviceSchema, faqSchema, breadcrumbSchema]}>
-  <section class="bg-gradient-to-br from-blue-50 via-white to-blue-50 py-16 md:py-20">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Jasa Pembuatan Website Profesional</h1>
-      <p class="text-gray-600 mt-3 max-w-2xl mx-auto text-base md:text-lg">
-        Dari company profile hingga aplikasi web custom — setiap website dibangun dengan standar kualitas tinggi, 
-        optimasi SEO, dan pengalaman 9+ tahun di dunia software engineering.
-      </p>
-      <p class="text-sm text-gray-500 mt-2">Melayani <strong>Sukabumi, Jawa Barat, dan seluruh Indonesia</strong></p>
-      <div class="flex flex-wrap justify-center gap-3 mt-8">
-        <a href={`https://wa.me/${phoneNumber}?text=${waMessage}`} target="_blank" rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-6 py-3 bg-green-500 hover:bg-green-600 text-white rounded-lg font-medium transition-colors shadow-md">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Konsultasi Gratis via WhatsApp
-        </a>
-        <a href="/kontak/"
-          class="inline-flex items-center gap-2 px-6 py-3 border border-gray-300 rounded-lg font-medium hover:bg-gray-50 transition-colors">
-          <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-          Kirim Email
-        </a>
-      </div>
+  <PageHero
+    eyebrow="Konsultasi gratis — tanpa kewajiban"
+    title="Jasa Pembuatan"
+    highlight="Website Profesional"
+    description="Dari company profile hingga aplikasi web custom — setiap website dibangun dengan standar kualitas tinggi, optimasi SEO, dan pengalaman 9+ tahun di dunia software engineering."
+  >
+    <p class="text-sm text-gray-500 mt-3">Melayani <strong>Sukabumi, Jawa Barat, dan seluruh Indonesia</strong></p>
+
+    <div class="flex flex-wrap justify-center gap-2 mt-6">
+      {["9+ Tahun Pengalaman", "SEO Optimized", "Mobile Friendly", "Support via WhatsApp"].map(t => (
+        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-gray-700 bg-white/80 border border-gray-200 rounded-full px-3 py-1.5 shadow-sm">
+          <svg class="w-3.5 h-3.5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+          {t}
+        </span>
+      ))}
     </div>
-  </section>
+
+    <div class="flex flex-wrap justify-center gap-3 mt-8">
+      <a href={`https://wa.me/${phoneNumber}?text=${waMessage}`} target="_blank" rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-6 py-3.5 bg-green-500 hover:bg-green-600 text-white rounded-xl font-semibold transition-all shadow-lg shadow-green-600/25 hover:-translate-y-0.5">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Konsultasi Gratis via WhatsApp
+      </a>
+      <a href="/kontak/"
+        class="inline-flex items-center gap-2 px-6 py-3.5 bg-white border border-gray-300 rounded-xl font-medium hover:bg-gray-50 hover:-translate-y-0.5 transition-all shadow-sm">
+        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Kirim Email
+      </a>
+    </div>
+
+    <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-10 max-w-2xl mx-auto">
+      <div class="bg-white/70 backdrop-blur border border-gray-200 rounded-xl px-3 py-3 text-center shadow-sm">
+        <dt class="text-2xl font-extrabold text-primary">9+</dt>
+        <dd class="text-xs text-gray-500 mt-0.5">Tahun Pengalaman</dd>
+      </div>
+      <div class="bg-white/70 backdrop-blur border border-gray-200 rounded-xl px-3 py-3 text-center shadow-sm">
+        <dt class="text-2xl font-extrabold text-primary">10+</dt>
+        <dd class="text-xs text-gray-500 mt-0.5">Proyek Selesai</dd>
+      </div>
+      <div class="bg-white/70 backdrop-blur border border-gray-200 rounded-xl px-3 py-3 text-center shadow-sm">
+        <dt class="text-2xl font-extrabold text-primary">4</dt>
+        <dd class="text-xs text-gray-500 mt-0.5">Perusahaan</dd>
+      </div>
+      <div class="bg-white/70 backdrop-blur border border-gray-200 rounded-xl px-3 py-3 text-center shadow-sm">
+        <dt class="text-2xl font-extrabold text-primary">100%</dt>
+        <dd class="text-xs text-gray-500 mt-0.5">Online & Remote</dd>
+      </div>
+    </dl>
+  </PageHero>
 
   <section class="max-w-6xl mx-auto px-4 py-16">
     <div class="text-center mb-12">
@@ -150,26 +193,26 @@ const breadcrumbSchema = {
       <h2 class="text-2xl md:text-3xl font-bold text-center text-gray-900 mb-4">Mengapa Memilih Saya?</h2>
       <p class="text-center text-gray-600 mb-10">Bukan sekadar bikin website — Saya bangun solusi digital yang tepat untuk bisnis Anda.</p>
       <div class="grid sm:grid-cols-3 gap-6">
-        <div class="text-center p-6 bg-white rounded-xl border border-gray-200">
-          <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mx-auto text-blue-600">
+        <div class="group text-center p-8 bg-white rounded-2xl border border-gray-200 hover:shadow-xl hover:-translate-y-1 hover:border-blue-200 transition-all">
+          <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center mx-auto text-white shadow-lg shadow-blue-500/25 group-hover:scale-110 transition-transform">
             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
           </div>
-          <h3 class="font-semibold mt-4">9+ Tahun Pengalaman</h3>
-          <p class="text-sm text-gray-500 mt-2">Senior Software Engineer dengan pengalaman di perusahaan teknologi terkemuka.</p>
+          <h3 class="font-bold text-gray-900 mt-4">9+ Tahun Pengalaman</h3>
+          <p class="text-sm text-gray-600 mt-2 leading-relaxed">Senior Software Engineer dengan pengalaman di perusahaan teknologi terkemuka.</p>
         </div>
-        <div class="text-center p-6 bg-white rounded-xl border border-gray-200">
-          <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mx-auto text-green-600">
+        <div class="group text-center p-8 bg-white rounded-2xl border border-gray-200 hover:shadow-xl hover:-translate-y-1 hover:border-green-200 transition-all">
+          <div class="w-14 h-14 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-2xl flex items-center justify-center mx-auto text-white shadow-lg shadow-emerald-500/25 group-hover:scale-110 transition-transform">
             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
           </div>
-          <h3 class="font-semibold mt-4">SEO & Page Speed</h3>
-          <p class="text-sm text-gray-500 mt-2">Optimasi Core Web Vitals, kecepatan loading, dan mobile-friendly untuk ranking Google.</p>
+          <h3 class="font-bold text-gray-900 mt-4">SEO & Page Speed</h3>
+          <p class="text-sm text-gray-600 mt-2 leading-relaxed">Optimasi Core Web Vitals, kecepatan loading, dan mobile-friendly untuk ranking Google.</p>
         </div>
-        <div class="text-center p-6 bg-white rounded-xl border border-gray-200">
-          <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mx-auto text-purple-600">
+        <div class="group text-center p-8 bg-white rounded-2xl border border-gray-200 hover:shadow-xl hover:-translate-y-1 hover:border-purple-200 transition-all">
+          <div class="w-14 h-14 bg-gradient-to-br from-violet-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto text-white shadow-lg shadow-purple-500/25 group-hover:scale-110 transition-transform">
             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
           </div>
-          <h3 class="font-semibold mt-4">Fast & Secure</h3>
-          <p class="text-sm text-gray-500 mt-2">Performa cepat, keamanan terjamin, dan mobile-friendly.</p>
+          <h3 class="font-bold text-gray-900 mt-4">Fast & Secure</h3>
+          <p class="text-sm text-gray-600 mt-2 leading-relaxed">Performa cepat, keamanan terjamin, dan mobile-friendly.</p>
         </div>
       </div>
     </div>
@@ -196,8 +239,8 @@ const breadcrumbSchema = {
             <h3 class="font-semibold text-sm">{item.title}</h3>
             <p class="text-xs text-gray-500 mt-1">{item.desc}</p>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   </section>
 
@@ -224,12 +267,12 @@ const breadcrumbSchema = {
       <p class="text-white/80 mt-2">Hubungi saya sekarang untuk konsultasi gratis. Diskusikan kebutuhan website Anda tanpa kewajiban.</p>
       <div class="flex flex-wrap justify-center gap-3 mt-6">
         <a href={`https://wa.me/${phoneNumber}?text=${waMessage}`} target="_blank" rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-6 py-3 bg-white text-primary rounded-lg font-medium hover:bg-gray-100 transition-colors shadow-md">
+          class="inline-flex items-center gap-2 px-6 py-3.5 bg-white text-primary rounded-xl font-semibold hover:bg-blue-50 hover:-translate-y-0.5 transition-all shadow-lg">
           <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           Konsultasi Gratis via WhatsApp
         </a>
         <a href="/kontak/"
-          class="inline-flex items-center gap-2 px-6 py-3 bg-white/10 text-white border border-white/30 rounded-lg font-medium hover:bg-white/20 transition-colors">
+          class="inline-flex items-center gap-2 px-6 py-3.5 bg-white/10 text-white border border-white/30 rounded-xl font-medium hover:bg-white/20 hover:-translate-y-0.5 transition-all">
           Kirim Email
         </a>
       </div>

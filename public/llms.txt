@@ -19,6 +19,11 @@ Firman Abdul Hakim adalah Senior Software Engineer spesialis Backend Engineering
 - Kontak: https://firmanjs.github.io/kontak/
 - Blog: https://firmanjs.github.io/blog/
 
+## Artikel blog
+- Cara Meningkatkan Peringkat Website di Google (2026): https://firmanjs.github.io/blog/posts/cara-meningkatkan-peringkat-website-di-google/
+- Panduan Lengkap Memilih Jasa Pembuatan Website untuk Bisnis Anda: https://firmanjs.github.io/blog/posts/panduan-memilih-jasa-pembuatan-website/
+- Pentingnya Page Experience untuk Bisnis Online: https://firmanjs.github.io/blog/posts/pentingnya-page-experience-untuk-bisnis-online/
+
 ## Profil resmi
 - LinkedIn: https://www.linkedin.com/in/firman-abdul-hakim-2a818b92
 - GitHub: https://github.com/firmanJS

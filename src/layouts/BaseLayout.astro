@@ -52,7 +52,13 @@ const keywords = 'Firman Abdul Hakim, Firman Abdul Hakim Senior Software Enginee
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="shortcut icon" href="/assets/img/logo.png" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta property="og:image:width" content="960" />
+    <meta property="og:image:height" content="960" />
+    <meta property="og:image:alt" content="Firman Abdul Hakim - Senior Software Engineer (Backend)" />
+    <link rel="icon" type="image/png" href="/assets/img/logo-192.png" />
+    <link rel="shortcut icon" href="/assets/img/logo-192.png" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" href={canonical} hreflang="id" />
     <link rel="manifest" href="/manifest.json" />
@@ -60,7 +66,7 @@ const keywords = 'Firman Abdul Hakim, Firman Abdul Hakim Senior Software Enginee
     <meta name="google-site-verification" content="yq7IOTixo-lhH4SED3MQgjfnqgt6IAwDJLzKc7PrTg8" />
 
     {jsonLd && (
-      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
     )}
   </head>
   <body class="bg-surface text-gray-900 font-sans antialiased">

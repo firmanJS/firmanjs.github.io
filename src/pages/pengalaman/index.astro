@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
 
 const title = "Pengalaman Kerja - Firman Abdul Hakim | Senior Software Engineer (Backend)";
@@ -34,26 +35,23 @@ const breadcrumbSchema = {
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical} jsonLd={[personSchema, breadcrumbSchema]}>
-  <section class="bg-gradient-to-br from-blue-50 via-white to-blue-50 py-16 md:py-20">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Pengalaman Kerja</h1>
-      <p class="text-gray-600 mt-3 max-w-2xl mx-auto text-lg">
-        Senior Software Engineer dengan spesialisasi di Backend Engineering. 
-        9+ tahun membangun sistem scalable, microservices, dan API berkinerja tinggi.
-      </p>
-    </div>
-  </section>
+  <PageHero
+    eyebrow="Karier"
+    title="Pengalaman"
+    highlight="Kerja"
+    description="Senior Software Engineer dengan spesialisasi di Backend Engineering. 9+ tahun membangun sistem scalable, microservices, dan API berkinerja tinggi."
+  />
 
   <section class="max-w-4xl mx-auto px-4 py-16">
     <div class="space-y-10">
       <div class="bg-white border border-gray-200 border-l-4 border-l-primary rounded-xl p-6 md:p-8 hover:shadow-md transition-shadow">
         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-4">
           <div>
-            <h2 class="text-xl font-bold text-gray-900">PT. Logika Sarana Teknologi <span class="text-xs font-medium bg-blue-100 text-blue-700 rounded px-2 py-0.5">Full Remote</span></h2>
+            <h2 class="text-lg sm:text-xl font-bold text-gray-900 flex flex-wrap items-center gap-2">PT. Logika Sarana Teknologi <span class="text-xs font-medium bg-blue-100 text-blue-700 rounded-full px-2.5 py-0.5 whitespace-nowrap">Full Remote</span></h2>
             <h3 class="text-primary font-semibold">Principal Engineer (Backend)</h3>
             <p class="text-sm text-gray-500 mt-1">PHP, MySQL, Git, Jenkins, PostgreSQL, Docker, Node.js, Fastify, Express.js, AWS</p>
           </div>
-          <span class="text-sm text-gray-500 shrink-0 whitespace-nowrap">Jan 2022 – Apr 2026</span>
+          <span class="text-xs font-semibold text-primary bg-blue-50 border border-blue-200 rounded-full px-3 py-1 shrink-0 whitespace-nowrap">Jan 2022 – Apr 2026</span>
         </div>
         <p class="text-sm font-semibold text-gray-700 mb-3">Jobdesk:</p>
         <ul class="list-disc list-outside pl-5 text-sm text-gray-600 space-y-1.5">
@@ -78,11 +76,11 @@ const breadcrumbSchema = {
       <div class="bg-white border border-gray-200 border-l-4 border-l-primary rounded-xl p-6 md:p-8 hover:shadow-md transition-shadow">
         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-4">
           <div>
-            <h2 class="text-xl font-bold text-gray-900">Jabar Digital Service <span class="text-xs font-medium bg-blue-100 text-blue-700 rounded px-2 py-0.5">Hybrid</span></h2>
+            <h2 class="text-lg sm:text-xl font-bold text-gray-900 flex flex-wrap items-center gap-2">Jabar Digital Service <span class="text-xs font-medium bg-blue-100 text-blue-700 rounded-full px-2.5 py-0.5 whitespace-nowrap">Hybrid</span></h2>
             <h3 class="text-primary font-semibold">Senior Software Engineer (Backend)</h3>
             <p class="text-sm text-gray-500 mt-1">PHP, MySQL, Git, Jenkins, PostgreSQL, Docker, Python, Node.js, Hapi.js, Express.js, Flask, AWS</p>
           </div>
-          <span class="text-sm text-gray-500 shrink-0 whitespace-nowrap">Oct 2019 – Dec 2021</span>
+          <span class="text-xs font-semibold text-primary bg-blue-50 border border-blue-200 rounded-full px-3 py-1 shrink-0 whitespace-nowrap">Oct 2019 – Dec 2021</span>
         </div>
         <p class="text-sm font-semibold text-gray-700 mb-3">Jobdesk:</p>
         <ul class="list-disc list-outside pl-5 text-sm text-gray-600 space-y-1.5">
@@ -108,7 +106,7 @@ const breadcrumbSchema = {
             <h3 class="text-primary font-semibold">Software Engineer</h3>
             <p class="text-sm text-gray-500 mt-1">PHP, MySQL, Oracle, HTML, CSS, JavaScript, jQuery, Bootstrap, CodeIgniter, Laravel</p>
           </div>
-          <span class="text-sm text-gray-500 shrink-0 whitespace-nowrap">Apr 2017 – Sep 2019</span>
+          <span class="text-xs font-semibold text-primary bg-blue-50 border border-blue-200 rounded-full px-3 py-1 shrink-0 whitespace-nowrap">Apr 2017 – Sep 2019</span>
         </div>
         <p class="text-sm font-semibold text-gray-700 mb-3">Jobdesk:</p>
         <ul class="list-disc list-outside pl-5 text-sm text-gray-600 space-y-1.5">
@@ -132,7 +130,7 @@ const breadcrumbSchema = {
             <h3 class="text-primary font-semibold">Fullstack Web Developer</h3>
             <p class="text-sm text-gray-500 mt-1">PHP, Git, MySQL, HTML, CSS, JavaScript, jQuery, Bootstrap, CodeIgniter</p>
           </div>
-          <span class="text-sm text-gray-500 shrink-0 whitespace-nowrap">Nov 2016 – Mar 2017</span>
+          <span class="text-xs font-semibold text-primary bg-blue-50 border border-blue-200 rounded-full px-3 py-1 shrink-0 whitespace-nowrap">Nov 2016 – Mar 2017</span>
         </div>
         <p class="text-sm font-semibold text-gray-700 mb-3">Jobdesk:</p>
         <ul class="list-disc list-outside pl-5 text-sm text-gray-600 space-y-1.5">

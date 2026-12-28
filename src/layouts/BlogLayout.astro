@@ -7,17 +7,22 @@ export interface Props {
   description: string;
   canonical?: string;
   pubDate: string;
+  date?: string;
   tags?: string[];
 }
 
-const { title, description, canonical, tags = [] } = Astro.props;
+const { title, description, canonical, pubDate, date, tags = [] } = Astro.props;
 
 const blogSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": title,
   "description": description,
-  "datePublished": Astro.props.pubDate,
+  "datePublished": date || pubDate,
+  "dateModified": date || pubDate,
+  "inLanguage": "id",
+  "image": "https://firmanjs.github.io/assets/img/logo-512.png",
+  "mainEntityOfPage": canonical,
   "author": {
     "@type": "Person",
     "name": "Firman Abdul Hakim",
@@ -53,10 +58,15 @@ const breadcrumbSchema = {
       <div class="flex flex-wrap gap-1.5 mt-2">
         {tags?.map(t => <span class="text-xs bg-blue-50 text-primary px-2 py-0.5 rounded">{t}</span>)}
       </div>
-      <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mt-4">{title}</h1>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-gray-900 mt-4 leading-tight">{title}</h1>
     </div>
-    <div class="prose prose-gray max-w-none">
-      <slot />
+  </section>
+
+  <article class="max-w-4xl mx-auto px-4 py-10 md:py-14">
+    <div class="bg-white border border-gray-200 rounded-2xl p-6 md:p-10 shadow-sm">
+      <div class="article-content">
+        <slot />
+      </div>
     </div>
   </article>
 
