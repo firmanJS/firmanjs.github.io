@@ -7,17 +7,22 @@ export interface Props {
   description: string;
   canonical?: string;
   pubDate: string;
+  date?: string;
   tags?: string[];
 }
 
-const { title, description, canonical, tags = [] } = Astro.props;
+const { title, description, canonical, pubDate, date, tags = [] } = Astro.props;
 
 const blogSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": title,
   "description": description,
-  "datePublished": Astro.props.pubDate,
+  "datePublished": date || pubDate,
+  "dateModified": date || pubDate,
+  "inLanguage": "id",
+  "image": "https://firmanjs.github.io/assets/img/logo-512.png",
+  "mainEntityOfPage": canonical,
   "author": {
     "@type": "Person",
     "name": "Firman Abdul Hakim",
@@ -46,17 +51,32 @@ const breadcrumbSchema = {
 ---
 
 <BaseLayout title={`${title} | Blog Firman Abdul Hakim`} description={description} canonical={canonical} ogType="article" jsonLd={[blogSchema, breadcrumbSchema]}>
-  <article class="max-w-4xl mx-auto px-4 py-12">
-    <div class="mb-8">
-      <a href="/blog/" class="text-sm font-medium text-primary hover:underline">← Semua Artikel</a>
-      <p class="text-sm text-gray-500 mt-3">{Astro.props.pubDate}</p>
-      <div class="flex flex-wrap gap-1.5 mt-2">
-        {tags?.map(t => <span class="text-xs bg-blue-50 text-primary px-2 py-0.5 rounded">{t}</span>)}
+  <section class="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-indigo-50 border-b border-gray-100">
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 bg-blue-300/30 rounded-full blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-32 -left-24 w-96 h-96 bg-amber-200/30 rounded-full blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" aria-hidden="true"></div>
+
+    <div class="relative max-w-4xl mx-auto px-4 py-12 md:py-16">
+      <a href="/blog/" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+        Semua Artikel
+      </a>
+      <div class="flex flex-wrap items-center gap-2 mt-4">
+        {tags?.map(t => <span class="text-xs font-semibold bg-blue-100/70 text-primary border border-blue-200/60 px-2.5 py-1 rounded-full">{t}</span>)}
+        <span class="text-xs text-gray-500 flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <time datetime={date}>{pubDate}</time>
+        </span>
       </div>
-      <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mt-4">{title}</h1>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-gray-900 mt-4 leading-tight">{title}</h1>
     </div>
-    <div class="prose prose-gray max-w-none">
-      <slot />
+  </section>
+
+  <article class="max-w-4xl mx-auto px-4 py-10 md:py-14">
+    <div class="bg-white border border-gray-200 rounded-2xl p-6 md:p-10 shadow-sm">
+      <div class="article-content">
+        <slot />
+      </div>
     </div>
   </article>
 

@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const CACHE_NAME = `firmanjs-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = [
@@ -21,47 +21,49 @@ self.addEventListener('activate', (event) => {
           .filter((key) => key !== CACHE_NAME)
           .map((key) => caches.delete(key))
       )
-    ).then(() => {
-      return self.clients.claim();
-    })
+    ).then(() => self.clients.claim())
   );
 });
+
+function cacheIfOk(request, response) {
+  if (!response || !response.ok) return;
+  const clone = response.clone();
+  caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+}
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // Skip non-GET and non-HTTP(S)
   if (request.method !== 'GET' || !url.protocol.startsWith('http')) return;
 
-  // Skip cross-origin
-  if (url.origin !== location.origin) {
-    event.respondWith(fetch(request));
-    return;
-  }
+  // Cross-origin requests: let the browser handle them directly.
+  if (url.origin !== location.origin) return;
 
-  // HTML pages: network-first
+  // HTML pages: network-first, fall back to cache.
   if (request.headers.get('Accept')?.includes('text/html')) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          cacheIfOk(request, response);
           return response;
         })
-        .catch(() => caches.match(request))
+        .catch(() => caches.match(request).then((cached) => cached || caches.match('/')))
     );
     return;
   }
 
-  // Static assets: cache-first
+  // Static assets: stale-while-revalidate.
   event.respondWith(
-    caches.match(request)
-      .then((cached) => cached || fetch(request).then((response) => {
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-        return response;
-      }))
+    caches.match(request).then((cached) => {
+      const network = fetch(request)
+        .then((response) => {
+          cacheIfOk(request, response);
+          return response;
+        })
+        .catch(() => cached);
+      return cached || network;
+    })
   );
 });
 

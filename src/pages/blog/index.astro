@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
 import { fetchMediumPosts } from '../../lib/medium';
 
@@ -55,33 +56,44 @@ const itemListSchema = {
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical} jsonLd={itemListSchema}>
-  <section class="bg-gradient-to-br from-blue-50 via-white to-blue-50 py-16">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <h1 class="text-4xl font-bold text-gray-900">Blog</h1>
-      <p class="text-gray-600 mt-3">Tips, tutorial, dan wawasan seputar pembuatan website, optimasi SEO, dan teknologi web untuk bisnis Anda.</p>
-    </div>
-  </section>
+  <PageHero
+    eyebrow="Blog"
+    title="Tips, Tutorial &"
+    highlight="Wawasan Web"
+    description="Tips, tutorial, dan wawasan seputar pembuatan website, optimasi SEO, dan teknologi web untuk bisnis Anda."
+  />
 
   <section class="max-w-6xl mx-auto px-4 py-16">
     {(localPosts.length > 0 || mediumPosts.length > 0) ? (
       <>
         {localPosts.length > 0 && (
           <>
-            <h2 class="text-2xl font-bold text-gray-900 mb-6">Artikel Terbaru</h2>
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Artikel Terbaru</h2>
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
               {localPosts.map(post => (
-                <article class="group bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
-                  <a href={post.link}>
-                    <div class="w-full h-44 bg-gradient-to-br from-blue-100 via-blue-50 to-purple-100 flex items-center justify-center">
-                      <svg class="w-12 h-12 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <article class="group bg-white border border-gray-200 rounded-2xl overflow-hidden hover:shadow-xl hover:-translate-y-1 hover:border-blue-200 transition-all">
+                  <a href={post.link} class="flex flex-col h-full">
+                    <div class="relative w-full h-44 bg-gradient-to-br from-blue-100 via-blue-50 to-purple-100 flex items-center justify-center overflow-hidden">
+                      <svg class="w-14 h-14 text-blue-300 group-hover:scale-110 group-hover:text-primary/60 transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
                       </svg>
+                      <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                        {post.tags.map(tag => (
+                          <span class="text-[11px] font-semibold bg-white/90 text-primary px-2.5 py-1 rounded-full shadow-sm">{tag}</span>
+                        ))}
+                      </div>
                     </div>
-                    <div class="p-5">
-                      <h3 class="font-semibold text-gray-900">{post.title}</h3>
-                      <p class="text-xs text-gray-500 mt-1">{post.pubDate}</p>
-                      <p class="text-sm text-gray-600 mt-2">{post.description}</p>
-                      <span class="inline-block mt-3 text-sm font-medium text-primary hover:underline">Baca Selengkapnya →</span>
+                    <div class="p-5 flex flex-col flex-1">
+                      <p class="text-xs text-gray-500 flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        {post.pubDate}
+                      </p>
+                      <h3 class="font-bold text-gray-900 mt-2 leading-snug group-hover:text-primary transition-colors">{post.title}</h3>
+                      <p class="text-sm text-gray-600 mt-2 leading-relaxed flex-1">{post.description}</p>
+                      <span class="inline-flex items-center gap-1 mt-4 text-sm font-semibold text-primary">
+                        Baca Selengkapnya
+                        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                      </span>
                     </div>
                   </a>
                 </article>
@@ -92,25 +104,31 @@ const itemListSchema = {
 
         {mediumPosts.length > 0 && (
           <>
-            <h2 class="text-xl font-bold text-gray-900 mb-6">Dari Medium</h2>
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Dari Medium</h2>
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {mediumPosts.map(post => (
-                <article class="group bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
-                  <a href={post.link} target="_blank" rel="noopener noreferrer">
+                <article class="group bg-white border border-gray-200 rounded-2xl overflow-hidden hover:shadow-xl hover:-translate-y-1 hover:border-blue-200 transition-all">
+                  <a href={post.link} target="_blank" rel="noopener noreferrer" class="flex flex-col h-full">
                     {post.thumbnail ? (
                       <img src={post.thumbnail} alt={post.title} class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async" />
                     ) : (
                       <div class="w-full h-44 bg-gradient-to-br from-blue-100 via-blue-50 to-purple-100 flex items-center justify-center">
-                        <svg class="w-12 h-12 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-14 h-14 text-blue-300 group-hover:scale-110 group-hover:text-primary/60 transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
                         </svg>
                       </div>
                     )}
-                    <div class="p-5">
-                      <h3 class="font-semibold text-gray-900">{post.title}</h3>
-                      <p class="text-xs text-gray-500 mt-1">{post.pubDate}</p>
-                      <p class="text-sm text-gray-600 mt-2">{post.description}</p>
-                      <span class="inline-block mt-3 text-sm font-medium text-primary hover:underline">Baca di Medium →</span>
+                    <div class="p-5 flex flex-col flex-1">
+                      <p class="text-xs text-gray-500 flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        {post.pubDate}
+                      </p>
+                      <h3 class="font-bold text-gray-900 mt-2 leading-snug group-hover:text-primary transition-colors">{post.title}</h3>
+                      <p class="text-sm text-gray-600 mt-2 leading-relaxed flex-1">{post.description}</p>
+                      <span class="inline-flex items-center gap-1 mt-4 text-sm font-semibold text-primary">
+                        Baca di Medium
+                        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                      </span>
                     </div>
                   </a>
                 </article>

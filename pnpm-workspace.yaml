@@ -1,2 +1,10 @@
 allowBuilds:
   esbuild: true
+  sharp: true
+overrides:
+  astro@<7.3.2: ^7.3.2
+  astro@>=5.14.3 <=7.4.6: ^7.4.7
+  css-what@>=2.0.0 <8.1.0: ^8.1.0
+  domutils@>=1.0.0 <=4.0.2: ^4.1.0
+  sharp@<0.35.5: ^0.35.5
+  zod@<4.6.6: ^4.6.6

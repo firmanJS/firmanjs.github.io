@@ -6,6 +6,28 @@ const title = "Tentang Firman Abdul Hakim | Jasa Pembuatan Website Profesional";
 const description = "Kenali Firman Abdul Hakim — Senior Software Engineer 9+ tahun: web development, microservices, SEO. Siap membantu bisnis Anda go digital.";
 const canonical = "https://firmanjs.github.io/tentang/";
 
+const phoneNumber = '6289674542686';
+const waMessage = encodeURIComponent('Halo Firman, Saya tertarik dengan jasa pembuatan website. Bisa diskusi?');
+
+const socials = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/firman-abdul-hakim-2a818b92", path: "M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" },
+  { label: "Medium", href: "https://medium.com/@firmanabdulhakim", path: "M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z" },
+  { label: "GitHub", href: "https://github.com/firmanJS", path: "M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" },
+  { label: "GitLab", href: "https://gitlab.com/firmanJS", path: "M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 0 1-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 0 1 4.82 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.49h8.1l2.44-7.51A.42.42 0 0 1 18.6 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.51L23 13.45a.84.84 0 0 1-.35.94z" },
+  { label: "YouTube", href: "https://www.youtube.com/channel/UCZJtIl8S_oE1W1JW0tnaiwQ", path: "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" },
+  { label: "Instagram", href: "https://www.instagram.com/fimzhakim06", path: "M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" },
+  { label: "Facebook", href: "https://www.facebook.com/fimzjs", path: "M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" },
+];
+
+const experience = [
+  { company: "PT. Logika Sarana Teknologi", role: "Principal Engineer (Backend)", period: "Jan 2022 – Apr 2026", mode: "Full Remote", desc: "Memimpin desain arsitektur sistem, mengembangkan microservices, dan memastikan best practice engineering di tim backend." },
+  { company: "Jabar Digital Service", role: "Senior Software Engineer (Backend)", period: "Oct 2019 – Dec 2021", mode: "Hybrid", desc: "Mengembangkan dan mengoptimalkan layanan digital Pemerintah Provinsi Jawa Barat melayani jutaan pengguna." },
+  { company: "PT LAPI Divusi", role: "Software Engineer", period: "Apr 2017 – Sep 2019", desc: "Mengembangkan aplikasi web full-stack menggunakan PHP, Laravel, dan Oracle Database untuk klien enterprise." },
+  { company: "PT Munjalindra Karya Indonesia", role: "Fullstack Web Developer", period: "Nov 2016 – Mar 2017", desc: "Mengembangkan dan memelihara aplikasi web internal dan client-facing menggunakan PHP dan CodeIgniter." },
+];
+
+const skills = ["PHP", "Laravel", "Node.js", "Express.js", "Fastify", "NestJS", "Python", "Flask", "FastAPI", "Go", "PostgreSQL", "MySQL", "Docker", "AWS", "Microservices", "REST API", "Redis", "SEO"];
+
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -32,7 +54,7 @@ const personSchema = {
     }
   },
   "nationality": "Indonesia",
-  "alumniOf": ["Sistem Informasi"],
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Muhammadiyah Sukabumi" },
   "knowsAbout": ["PHP", "Node.js", "Python", "Go", "Laravel", "Express.js", "Fastify", "NestJS", "Flask", "FastAPI", "PostgreSQL", "MySQL", "Docker", "AWS", "Microservices", "API Development", "SEO"],
   "knowsLanguage": [
     { "@type": "Language", "name": "Indonesia", "alternateName": "id" },
@@ -64,87 +86,151 @@ const breadcrumbSchema = {
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical} jsonLd={[personSchema, breadcrumbSchema]}>
-  <section class="bg-gradient-to-br from-blue-50 via-white to-blue-50 border-b border-gray-100">
-    <div class="max-w-4xl mx-auto px-4 py-16">
-    <div class="grid md:grid-cols-3 gap-10">
-      <div class="md:col-span-1">
-        <img src="/assets/img/profile.jpg" alt="Firman Abdul Hakim - Senior Software Engineer (Backend)" class="w-full rounded-xl shadow-md" loading="lazy" decoding="async" />
-        <div class="mt-4 space-y-2 text-sm text-gray-600">
-          <p class="flex items-center gap-2"><svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg> Sukabumi, Jawa Barat</p>
-          <p class="flex items-center gap-2"><svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg> 9+ Tahun Pengalaman</p>
-        </div>
-        <div class="flex gap-3 mt-6">
-          <a href="https://www.linkedin.com/in/firman-abdul-hakim-2a818b92" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-gray-600 transition-colors" aria-label="LinkedIn"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
-          <a href="https://medium.com/@firmanabdulhakim" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-gray-600 transition-colors" aria-label="Medium"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg></a>
-          <a href="https://github.com/firmanJS" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-gray-600 transition-colors" aria-label="GitHub"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
-          <a href="https://gitlab.com/firmanJS" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-gray-600 transition-colors" aria-label="GitLab"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 0 1-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 0 1 4.82 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.49h8.1l2.44-7.51A.42.42 0 0 1 18.6 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.51L23 13.45a.84.84 0 0 1-.35.94z"/></svg></a>
-          <a href="https://www.youtube.com/channel/UCZJtIl8S_oE1W1JW0tnaiwQ" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-gray-600 transition-colors" aria-label="YouTube"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
-          <a href="https://www.instagram.com/fimzhakim06" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-gray-600 transition-colors" aria-label="Instagram"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
-          <a href="https://www.facebook.com/fimzjs" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-gray-600 transition-colors" aria-label="Facebook"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-        </div>
-      </div>
-      <div class="md:col-span-2">
-        <h1 class="text-3xl font-bold text-gray-900">Tentang Saya</h1>
-        <p class="text-primary font-medium mt-1">Senior Software Engineer | Jasa Pembuatan Website</p>
+  <section class="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-indigo-50 border-b border-gray-100">
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 bg-blue-300/30 rounded-full blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-32 -left-24 w-96 h-96 bg-amber-200/30 rounded-full blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" aria-hidden="true"></div>
 
-        <div class="mt-6 space-y-4 text-gray-600 leading-relaxed text-sm">
-          <p>Saya <strong>Firman Abdul Hakim</strong>, seorang <strong>Senior Software Engineer</strong> dengan spesialisasi di backend engineering dan pengembangan website. Dengan pengalaman <strong>9+ tahun</strong> di industri teknologi, saya telah menangani berbagai proyek — dari aplikasi skala enterprise hingga website company profile untuk UKM.</p>
-
-          <p>Saya memulai karir sebagai Fullstack Web Developer pada tahun 2016, dan sejak saat itu terus berkembang hingga menjadi Principal Engineer di perusahaan teknologi terkemuka. Selama perjalanan ini, saya telah menguasai berbagai teknologi: PHP (Laravel, CodeIgniter), Node.js (Express.js, Fastify, NestJS), Python (Flask, FastAPI), dan Go.</p>
-
-          <p>Namun di luar pekerjaan utama saya sebagai software engineer, saya juga membuka <strong><a href="/jasa/" class="text-primary hover:underline">jasa pembuatan website</a></strong> untuk membantu bisnis — terutama UKM dan startup di Indonesia — memiliki website profesional yang tidak hanya tampil bagus, tapi juga <strong>dioptimasi untuk SEO</strong> agar mudah ditemukan di Google.</p>
-
-          <h2 class="text-xl font-bold text-gray-900 mt-8">Pengalaman Kerja</h2>
-
-          <div class="border-l-2 border-primary/30 pl-4 space-y-6">
-            <div>
-              <h3 class="font-semibold text-gray-900">Principal Engineer (Backend) — PT. Logika Sarana Teknologi</h3>
-              <p class="text-xs text-gray-500">Jan 2022 – Apr 2026 (Full Remote)</p>
-              <p class="mt-1">Memimpin desain arsitektur sistem, mengembangkan microservices, dan memastikan best practice engineering di tim backend.</p>
+    <div class="relative max-w-6xl mx-auto px-4 py-16 md:py-20">
+      <div class="grid md:grid-cols-5 gap-10 md:gap-12 items-center">
+        <div class="md:col-span-2 order-2 relative flex justify-center animate-fade-up">
+          <div class="absolute -inset-4 bg-gradient-to-tr from-primary/20 via-purple-400/20 to-accent/20 rounded-[2rem] blur-2xl" aria-hidden="true"></div>
+          <div class="relative w-full max-w-xs bg-white/80 backdrop-blur border border-gray-200 rounded-3xl p-5 shadow-xl">
+            <img src="/assets/img/profile.jpg" alt="Firman Abdul Hakim - Senior Software Engineer (Backend)" class="w-full aspect-square object-cover rounded-2xl" loading="eager" decoding="async" />
+            <div class="mt-4 space-y-2 text-sm text-gray-600">
+              <p class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-blue-100 text-primary flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </span>
+                Sukabumi, Jawa Barat
+              </p>
+              <p class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-green-100 text-green-600 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </span>
+                9+ Tahun Pengalaman
+              </p>
             </div>
-            <div>
-              <h3 class="font-semibold text-gray-900">Senior Software Engineer (Backend) — Jabar Digital Service</h3>
-              <p class="text-xs text-gray-500">Oct 2019 – Dec 2021 (Hybrid)</p>
-              <p class="mt-1">Mengembangkan dan mengoptimalkan layanan digital Pemerintah Provinsi Jawa Barat melayani jutaan pengguna.</p>
-            </div>
-            <div>
-              <h3 class="font-semibold text-gray-900">Software Engineer — PT LAPI Divusi</h3>
-              <p class="text-xs text-gray-500">Apr 2017 – Sep 2019</p>
-              <p class="mt-1">Mengembangkan aplikasi web full-stack menggunakan PHP, Laravel, dan Oracle Database untuk klien enterprise.</p>
-            </div>
-            <div>
-              <h3 class="font-semibold text-gray-900">Fullstack Web Developer — PT Munjalindra Karya Indonesia</h3>
-              <p class="text-xs text-gray-500">Nov 2016 – Mar 2017</p>
-              <p class="mt-1">Mengembangkan dan memelihara aplikasi web internal dan client-facing menggunakan PHP dan CodeIgniter.</p>
+            <div class="flex items-center justify-between gap-1.5 mt-4 pt-4 border-t border-gray-100">
+              {socials.map(s => (
+                <a href={s.href} target="_blank" rel="noopener noreferrer" class="w-8 h-8 shrink-0 rounded-lg bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-500 hover:text-white hover:bg-primary hover:border-primary transition-colors" aria-label={s.label}>
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d={s.path} /></svg>
+                </a>
+              ))}
             </div>
           </div>
+        </div>
 
-          <p class="mt-6">Lihat detail lengkap jobdesk di <a href="/pengalaman/" class="text-primary hover:underline">halaman Pengalaman Kerja</a>.</p>
+        <div class="md:col-span-3 order-1">
+          <p class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-blue-100/70 border border-blue-200/60 rounded-full px-3 py-1 mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+            Tentang Saya
+          </p>
+          <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900">
+            Firman Abdul <span class="text-gradient">Hakim</span>
+          </h1>
+          <p class="text-lg font-semibold text-primary mt-2">Senior Software Engineer | Jasa Pembuatan Website</p>
+
+          <div class="mt-5 space-y-3.5 text-gray-600 leading-relaxed text-sm md:text-base">
+            <p>Saya <strong>Firman Abdul Hakim</strong>, seorang <strong>Senior Software Engineer</strong> dengan spesialisasi di backend engineering dan pengembangan website. Dengan pengalaman <strong>9+ tahun</strong> di industri teknologi, saya telah menangani berbagai proyek — dari aplikasi skala enterprise hingga website company profile untuk UKM.</p>
+            <p>Saya memulai karir sebagai Fullstack Web Developer pada tahun 2016, dan sejak saat itu terus berkembang hingga menjadi Principal Engineer di perusahaan teknologi terkemuka. Selama perjalanan ini, saya telah menguasai berbagai teknologi: PHP (Laravel, CodeIgniter), Node.js (Express.js, Fastify, NestJS), Python (Flask, FastAPI), dan Go.</p>
+            <p>Di luar pekerjaan utama sebagai software engineer, saya juga membuka <strong><a href="/jasa/" class="text-primary hover:underline">jasa pembuatan website</a></strong> untuk membantu bisnis — terutama UKM dan startup di Indonesia — memiliki website profesional yang tidak hanya tampil bagus, tapi juga <strong>dioptimasi untuk SEO</strong> agar mudah ditemukan di Google.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-3 mt-7">
+            <a href="/jasa/" class="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-xl font-semibold hover:bg-primary-dark hover:-translate-y-0.5 transition-all shadow-lg shadow-blue-600/20">
+              Lihat Layanan
+            </a>
+            <a href={`https://wa.me/${phoneNumber}?text=${waMessage}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-white border border-gray-300 rounded-xl font-medium hover:bg-gray-50 hover:-translate-y-0.5 transition-all shadow-sm">
+              Konsultasi Gratis
+            </a>
+          </div>
         </div>
       </div>
-    </div>
     </div>
   </section>
 
-  <section class="bg-gray-50 py-12">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <h2 class="text-2xl font-bold text-gray-900">Kenapa Memilih Saya?</h2>
-      <div class="grid sm:grid-cols-3 gap-6 mt-8">
-        <div class="bg-white p-6 rounded-xl border border-gray-200 hover:shadow-md transition-shadow">
-          <p class="text-3xl font-bold text-primary">9+</p>
-          <p class="text-sm font-semibold mt-1">Tahun Pengalaman</p>
-          <p class="text-xs text-gray-500 mt-1">Bekerja di perusahaan teknologi terkemuka</p>
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <p class="text-primary font-semibold text-xs tracking-widest uppercase mb-2">Perjalanan Karier</p>
+        <h2 class="text-2xl md:text-4xl font-bold text-gray-900">Pengalaman Kerja</h2>
+      </div>
+
+      <ol class="relative border-l-2 border-blue-100 ml-3 md:ml-4 space-y-6">
+        {experience.map(job => (
+          <li class="relative pl-8">
+            <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-primary ring-4 ring-blue-100" aria-hidden="true"></span>
+            <div class="bg-white border border-gray-200 rounded-2xl p-5 md:p-6 hover:shadow-lg hover:-translate-y-0.5 hover:border-blue-200 transition-all">
+              <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
+                <div>
+                  <h3 class="font-bold text-gray-900">{job.role}</h3>
+                  <p class="text-sm font-medium text-primary mt-0.5">{job.company}</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  {job.mode && <span class="text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200 rounded-full px-2.5 py-0.5 whitespace-nowrap">{job.mode}</span>}
+                  <span class="text-xs text-gray-500 whitespace-nowrap">{job.period}</span>
+                </div>
+              </div>
+              <p class="mt-3 text-sm text-gray-600 leading-relaxed">{job.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <p class="mt-8 text-center text-sm text-gray-600">
+        Lihat detail lengkap jobdesk di <a href="/pengalaman/" class="text-primary font-medium hover:underline">halaman Pengalaman Kerja →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-gray-50 border-y border-gray-100 py-16">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <p class="text-primary font-semibold text-xs tracking-widest uppercase mb-2">Keahlian</p>
+        <h2 class="text-2xl md:text-4xl font-bold text-gray-900">Teknologi yang Saya Kuasai</h2>
+      </div>
+      <div class="flex flex-wrap justify-center gap-2.5">
+        {skills.map(skill => (
+          <span class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-200 rounded-full shadow-sm hover:border-primary hover:text-primary hover:-translate-y-0.5 transition-all">
+            {skill}
+          </span>
+        ))}
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 sm:gap-6 mt-12">
+        <div class="group bg-white p-4 sm:p-7 rounded-2xl border border-gray-200 text-center hover:shadow-xl hover:-translate-y-1 hover:border-blue-200 transition-all">
+          <p class="text-2xl sm:text-4xl font-extrabold text-gradient">9+</p>
+          <p class="text-[11px] sm:text-sm font-semibold mt-2">Tahun Pengalaman</p>
+          <p class="hidden sm:block text-xs text-gray-500 mt-1">Bekerja di perusahaan teknologi terkemuka</p>
         </div>
-        <div class="bg-white p-6 rounded-xl border border-gray-200 hover:shadow-md transition-shadow">
-          <p class="text-3xl font-bold text-primary">15+</p>
-          <p class="text-sm font-semibold mt-1">Proyek Selesai</p>
-          <p class="text-xs text-gray-500 mt-1">Dari company profile hingga enterprise app</p>
+        <div class="group bg-white p-4 sm:p-7 rounded-2xl border border-gray-200 text-center hover:shadow-xl hover:-translate-y-1 hover:border-blue-200 transition-all">
+          <p class="text-2xl sm:text-4xl font-extrabold text-gradient">15+</p>
+          <p class="text-[11px] sm:text-sm font-semibold mt-2">Proyek Selesai</p>
+          <p class="hidden sm:block text-xs text-gray-500 mt-1">Dari company profile hingga enterprise app</p>
         </div>
-        <div class="bg-white p-6 rounded-xl border border-gray-200 hover:shadow-md transition-shadow">
-          <p class="text-3xl font-bold text-primary">10+</p>
-          <p class="text-sm font-semibold mt-1">Teknologi Dikuasai</p>
-          <p class="text-xs text-gray-500 mt-1">PHP, Node.js, Python, Go, dan lainnya</p>
+        <div class="group bg-white p-4 sm:p-7 rounded-2xl border border-gray-200 text-center hover:shadow-xl hover:-translate-y-1 hover:border-blue-200 transition-all">
+          <p class="text-2xl sm:text-4xl font-extrabold text-gradient">10+</p>
+          <p class="text-[11px] sm:text-sm font-semibold mt-2">Teknologi Dikuasai</p>
+          <p class="hidden sm:block text-xs text-gray-500 mt-1">PHP, Node.js, Python, Go, dan lainnya</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden bg-gradient-to-br from-primary to-primary-dark py-16 md:py-20">
+    <div class="pointer-events-none absolute -top-24 left-1/4 w-80 h-80 bg-white/10 rounded-full blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-24 right-1/4 w-80 h-80 bg-accent/20 rounded-full blur-3xl" aria-hidden="true"></div>
+    <div class="relative max-w-3xl mx-auto px-4 text-center">
+      <h2 class="text-2xl md:text-4xl font-bold text-white">Siap Membawa Bisnis Anda Go Digital?</h2>
+      <p class="text-white/85 mt-3">Diskusikan kebutuhan website Anda — konsultasi gratis, tanpa kewajiban.</p>
+      <div class="flex flex-wrap justify-center gap-3 mt-8">
+        <a href="/kontak/" class="inline-flex items-center gap-2 px-6 py-3.5 bg-white text-primary rounded-xl font-semibold hover:bg-blue-50 hover:-translate-y-0.5 transition-all shadow-lg">
+          Hubungi Saya
+        </a>
+        <a href="/jasa/" class="inline-flex items-center gap-2 px-6 py-3.5 bg-white/10 text-white border border-white/30 rounded-xl font-medium hover:bg-white/20 hover:-translate-y-0.5 transition-all">
+          Lihat Layanan
+        </a>
       </div>
     </div>
   </section>
