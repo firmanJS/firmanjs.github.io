@@ -160,78 +160,38 @@ const breadcrumbSchema = {
   <section class="max-w-6xl mx-auto px-4 py-16">
     <div class="text-center mb-12">
       <p class="text-primary font-semibold text-xs tracking-widest uppercase mb-2">Penawaran</p>
-      <h2 class="text-2xl md:text-4xl font-bold text-gray-900">Layanan Saya</h2>
-      <p class="text-gray-600 mt-3 max-w-2xl mx-auto">Bingung butuh website apa? Diskusikan dengan saya — konsultasi gratis, tanpa kewajiban.</p>
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900">Layanan Saya</h2>
+      <p class="text-gray-600 mt-2">Bingung butuh website apa? Diskusikan dengan saya — konsultasi gratis, tanpa kewajiban.</p>
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {services.map((s, i) => (
-        <div id={s.id} class="group relative bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col hover:shadow-xl hover:-translate-y-1 hover:border-blue-200 transition-all duration-300 scroll-mt-20">
-          <div class={`h-1.5 bg-gradient-to-r ${iconStyles[i]}`}></div>
-          <div class="p-6 flex flex-col flex-1 relative">
-            <span class="absolute top-5 right-6 text-5xl font-black text-gray-50 group-hover:text-blue-50 transition-colors select-none" aria-hidden="true">0{i + 1}</span>
-            <div class={`relative w-12 h-12 rounded-xl bg-gradient-to-br ${iconStyles[i]} flex items-center justify-center text-2xl shadow-sm`}>{s.icon}</div>
-            <h3 class="relative font-bold text-lg text-gray-900 mt-4 group-hover:text-primary transition-colors">{s.title}</h3>
-            <p class="text-sm text-gray-600 mt-2 leading-relaxed">{s.desc}</p>
-            <ul class="mt-4 space-y-2">
-              {s.features.map(f => (
-                <li class="text-sm text-gray-600 flex items-start gap-2">
-                  <svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <a href={`https://wa.me/${phoneNumber}?text=${encodeURIComponent(`Halo, Saya tertarik dengan layanan ${s.title}. Bisa diskusi?`)}`} target="_blank" rel="noopener noreferrer"
-              class="mt-6 inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-semibold text-green-700 bg-green-50 border border-green-200 hover:bg-green-500 hover:text-white hover:border-green-500 transition-colors">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Tanya via WhatsApp
-            </a>
-          </div>
+      {services.map(s => (
+        <div id={s.id} class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-shadow scroll-mt-20">
+          <div class="text-3xl mb-3">{s.icon}</div>
+          <h3 class="font-semibold text-lg text-gray-900">{s.title}</h3>
+          <p class="text-sm text-gray-600 mt-2 leading-relaxed">{s.desc}</p>
+          <ul class="mt-4 space-y-1.5">
+            {s.features.map(f => (
+              <li class="text-xs text-gray-500 flex items-start gap-1.5">
+                <svg class="w-3.5 h-3.5 text-green-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+          <a href={`https://wa.me/${phoneNumber}?text=${encodeURIComponent(`Halo, Saya tertarik dengan layanan ${s.title}. Bisa diskusi?`)}`} target="_blank" rel="noopener noreferrer"
+            class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-green-600 hover:text-green-700">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Tanya via WhatsApp
+          </a>
         </div>
       ))}
     </div>
   </section>
 
-  <section class="bg-gray-900">
-    <div class="max-w-6xl mx-auto px-4 py-12 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-      <div>
-        <h2 class="text-2xl font-bold text-white">Mau lihat hasil kerja saya?</h2>
-        <p class="text-gray-400 mt-1">Berbagai proyek nyata — dari company profile, toko online, hingga platform data pemerintah.</p>
-      </div>
-      <a href="/#portfolio" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-gray-900 rounded-xl font-semibold hover:bg-blue-50 hover:-translate-y-0.5 transition-all shrink-0">
-        Lihat Portofolio
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-      </a>
-    </div>
-  </section>
-
-  <section class="bg-gray-50 border-y border-gray-100 py-16">
-    <div class="max-w-6xl mx-auto px-4">
-      <div class="text-center mb-12">
-        <p class="text-primary font-semibold text-xs tracking-widest uppercase mb-2">Proses Kerja</p>
-        <h2 class="text-2xl md:text-4xl font-bold text-gray-900">Dari Ide ke Website Online</h2>
-        <p class="text-gray-600 mt-3 max-w-2xl mx-auto">Alur kerja yang jelas dan transparan, tanpa kejutan biaya di tengah jalan.</p>
-      </div>
-      <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {steps.map((step, i) => (
-          <li class="relative bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-lg hover:-translate-y-1 hover:border-blue-200 transition-all">
-            <span class="inline-flex w-11 h-11 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-purple-600 text-white font-bold shadow-md shadow-blue-600/20">
-              {i + 1}
-            </span>
-            <h3 class="font-bold text-gray-900 mt-4">{step.title}</h3>
-            <p class="text-sm text-gray-600 mt-2 leading-relaxed">{step.desc}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="py-16">
-    <div class="max-w-5xl mx-auto px-4">
-      <div class="text-center mb-12">
-        <p class="text-primary font-semibold text-xs tracking-widest uppercase mb-2">Keunggulan</p>
-        <h2 class="text-2xl md:text-4xl font-bold text-gray-900">Mengapa Memilih Saya?</h2>
-        <p class="text-gray-600 mt-3 max-w-2xl mx-auto">Bukan sekadar bikin website — Saya bangun solusi digital yang tepat untuk bisnis Anda.</p>
-      </div>
+  <section class="bg-gray-50 py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <p class="text-primary font-semibold text-xs tracking-widest uppercase mb-2">Keunggulan</p>
+      <h2 class="text-2xl md:text-3xl font-bold text-center text-gray-900 mb-4">Mengapa Memilih Saya?</h2>
+      <p class="text-center text-gray-600 mb-10">Bukan sekadar bikin website — Saya bangun solusi digital yang tepat untuk bisnis Anda.</p>
       <div class="grid sm:grid-cols-3 gap-6">
         <div class="group text-center p-8 bg-white rounded-2xl border border-gray-200 hover:shadow-xl hover:-translate-y-1 hover:border-blue-200 transition-all">
           <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center mx-auto text-white shadow-lg shadow-blue-500/25 group-hover:scale-110 transition-transform">
@@ -258,72 +218,54 @@ const breadcrumbSchema = {
     </div>
   </section>
 
-  <section class="bg-gray-50 border-y border-gray-100 py-16">
-    <div class="max-w-6xl mx-auto px-4">
-      <div class="text-center mb-10">
-        <p class="text-primary font-semibold text-xs tracking-widest uppercase mb-2">Performa</p>
-        <h2 class="text-2xl md:text-4xl font-bold text-gray-900">Optimasi Page Speed & Core Web Vitals</h2>
-        <p class="text-gray-600 mt-3 max-w-2xl mx-auto">Website cepat adalah kunci sukses di era digital. Saya optimasi seluruh aspek performa website Anda agar memenuhi standar Google Page Experience.</p>
-      </div>
-      <div class="grid md:grid-cols-2 gap-4">
-        {[
-          { title: "Audit Performa", desc: "Analisis Lighthouse, PageSpeed Insights, GTmetrix untuk identifikasi bottleneck." },
-          { title: "Optimasi Kecepatan", desc: "Image compression, minifikasi kode, lazy loading, caching strategy, CDN." },
-          { title: "Mobile Optimization", desc: "Website responsif sempurna di semua perangkat mobile." },
-          { title: "Core Web Vitals Fix", desc: "Perbaikan LCP, INP, dan CLS agar memenuhi standar Google." },
-          { title: "HTTPS & Keamanan", desc: "SSL certificate, security headers, best practice keamanan." },
-          { title: "Monitoring Berkala", desc: "Laporan skor performa dan rekomendasi perbaikan rutin." },
-        ].map(item => (
-          <div class="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-5 hover:shadow-md hover:border-green-200 hover:-translate-y-0.5 transition-all">
-            <span class="w-8 h-8 shrink-0 rounded-lg bg-green-100 flex items-center justify-center">
-              <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            </span>
-            <div>
-              <h3 class="font-semibold text-sm text-gray-900">{item.title}</h3>
-              <p class="text-xs text-gray-600 mt-1 leading-relaxed">{item.desc}</p>
-            </div>
+  <section class="max-w-6xl mx-auto px-4 py-16">
+    <div class="text-center mb-10">
+      <p class="text-primary font-semibold text-xs tracking-widest uppercase mb-2">Performa</p>
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900">Optimasi Page Speed & Core Web Vitals</h2>
+      <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Website cepat adalah kunci sukses di era digital. Saya optimasi seluruh aspek performa website Anda agar memenuhi standar Google Page Experience.</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-4">
+      {[
+        { title: "Audit Performa", desc: "Analisis Lighthouse, PageSpeed Insights, GTmetrix untuk identifikasi bottleneck." },
+        { title: "Optimasi Kecepatan", desc: "Image compression, minifikasi kode, lazy loading, caching strategy, CDN." },
+        { title: "Mobile Optimization", desc: "Website responsif sempurna di semua perangkat mobile." },
+        { title: "Core Web Vitals Fix", desc: "Perbaikan LCP, INP, dan CLS agar memenuhi standar Google." },
+        { title: "HTTPS & Keamanan", desc: "SSL certificate, security headers, best practice keamanan." },
+        { title: "Monitoring Berkala", desc: "Laporan skor performa dan rekomendasi perbaikan rutin." },
+      ].map(item => (
+        <div class="flex items-start gap-3 bg-white border border-gray-200 rounded-xl p-5">
+          <svg class="w-5 h-5 text-green-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div>
+            <h3 class="font-semibold text-sm">{item.title}</h3>
+            <p class="text-xs text-gray-500 mt-1">{item.desc}</p>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="py-16">
-    <div class="max-w-6xl mx-auto px-4">
-      <div class="grid lg:grid-cols-5 gap-10">
-        <div class="lg:col-span-2">
-          <p class="text-primary font-semibold text-xs tracking-widest uppercase mb-2">FAQ</p>
-          <h2 class="text-2xl md:text-4xl font-bold text-gray-900">Pertanyaan Umum</h2>
-          <p class="text-gray-600 mt-3 leading-relaxed">Masih ada pertanyaan? Konsultasi gratis via WhatsApp — saya bantu jawab tanpa kewajiban.</p>
-          <a href={`https://wa.me/${phoneNumber}?text=${waMessage}`} target="_blank" rel="noopener noreferrer"
-            class="mt-5 inline-flex items-center gap-2 px-5 py-3 bg-green-500 hover:bg-green-600 text-white rounded-xl font-semibold transition-all shadow-lg shadow-green-600/20 hover:-translate-y-0.5">
-            Tanya via WhatsApp
-          </a>
-        </div>
-        <div class="lg:col-span-3 space-y-3">
-          {faqItems.map(item => (
-            <details class="group bg-white border border-gray-200 rounded-xl p-4 md:p-5 hover:border-blue-200 hover:shadow-md transition-all">
-              <summary class="font-semibold text-sm md:text-base text-gray-900 cursor-pointer list-none flex justify-between items-center gap-2">
-                {item.q}
-                <span class="w-7 h-7 shrink-0 rounded-full bg-gray-100 group-open:bg-primary group-open:text-white flex items-center justify-center transition-colors">
-                  <svg class="w-4 h-4 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                </span>
-              </summary>
-              <p class="text-sm text-gray-600 mt-3 leading-relaxed">{item.a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
+  <section class="bg-gray-50 border-y border-gray-100">
+    <div class="max-w-4xl mx-auto px-4 py-16">
+    <h2 class="text-2xl md:text-3xl font-bold text-center text-gray-900 mb-10">Pertanyaan Umum (FAQ)</h2>
+    <div class="space-y-3">
+      {faqItems.map(item => (
+        <details class="bg-white border border-gray-200 rounded-xl p-4 md:p-5 group">
+          <summary class="font-semibold text-sm cursor-pointer list-none flex justify-between items-center gap-2">
+            {item.q}
+            <svg class="w-4 h-4 text-gray-400 shrink-0 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="text-sm text-gray-600 mt-3 leading-relaxed">{item.a}</p>
+        </details>
+      ))}
+    </div>
     </div>
   </section>
 
-  <section class="relative overflow-hidden bg-gradient-to-br from-primary to-primary-dark py-16 md:py-20">
-    <div class="pointer-events-none absolute -top-24 left-1/4 w-80 h-80 bg-white/10 rounded-full blur-3xl" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute -bottom-24 right-1/4 w-80 h-80 bg-accent/20 rounded-full blur-3xl" aria-hidden="true"></div>
-    <div class="relative max-w-4xl mx-auto px-4 text-center">
-      <h2 class="text-2xl md:text-4xl font-bold text-white">Siap Memulai Proyek Website?</h2>
-      <p class="text-white/85 mt-3 max-w-2xl mx-auto">Hubungi saya sekarang untuk konsultasi gratis. Diskusikan kebutuhan website Anda tanpa kewajiban.</p>
-      <div class="flex flex-wrap justify-center gap-3 mt-8">
+  <section class="bg-gradient-to-br from-primary to-primary-dark py-12">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-xl md:text-2xl font-bold text-white">Siap Memulai Proyek Website?</h2>
+      <p class="text-white/80 mt-2">Hubungi saya sekarang untuk konsultasi gratis. Diskusikan kebutuhan website Anda tanpa kewajiban.</p>
+      <div class="flex flex-wrap justify-center gap-3 mt-6">
         <a href={`https://wa.me/${phoneNumber}?text=${waMessage}`} target="_blank" rel="noopener noreferrer"
           class="inline-flex items-center gap-2 px-6 py-3.5 bg-white text-primary rounded-xl font-semibold hover:bg-blue-50 hover:-translate-y-0.5 transition-all shadow-lg">
           <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>

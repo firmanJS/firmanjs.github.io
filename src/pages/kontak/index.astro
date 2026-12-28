@@ -29,17 +29,20 @@ const breadcrumbSchema = {
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical} jsonLd={[contactSchema, breadcrumbSchema]}>
-  <PageHero
-    eyebrow="Kontak"
-    title="Hubungi"
-    highlight="Saya"
-    description="Siap memulai proyek website Anda? Isi form di bawah atau hubungi langsung via WhatsApp. Konsultasi gratis tanpa kewajiban."
-  >
-    <p class="text-sm text-gray-500 mt-4">
-      Lihat <a href="/jasa/" class="text-primary font-medium hover:underline">layanan pembuatan website</a>
-      atau <a href="/pengalaman/" class="text-primary font-medium hover:underline">pengalaman kerja</a> saya terlebih dahulu.
-    </p>
-  </PageHero>
+  <section class="bg-gradient-to-br from-blue-50 via-white to-blue-50 py-16">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <p class="text-primary font-semibold text-xs tracking-widest uppercase mb-2">Kontak</p>
+      <h1 class="text-4xl font-bold text-gray-900">Hubungi Saya</h1>
+      <p class="text-gray-600 mt-3 max-w-2xl mx-auto">
+        Siap memulai proyek website Anda? Isi form di bawah atau hubungi langsung via WhatsApp. 
+        <strong>Konsultasi gratis</strong> tanpa kewajiban.
+      </p>
+      <p class="text-sm text-gray-500 mt-2">
+        Lihat <a href="/jasa/" class="text-primary hover:underline">layanan pembuatan website</a> 
+        atau <a href="/pengalaman/" class="text-primary hover:underline">pengalaman kerja</a> saya terlebih dahulu.
+      </p>
+    </div>
+  </section>
 
   <ContactForm />
 
